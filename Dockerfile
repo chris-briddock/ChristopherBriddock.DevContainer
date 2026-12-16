@@ -20,7 +20,9 @@ RUN set -eux; \
         jq \
         python3-pip \
         coreutils \
-        xorg-x11-server-Xvfb && \
+        xorg-x11-server-Xvfb \
+        openssl-devel \
+        openssl3-libs && \
     timeout --preserve-status 120 dnf clean all || { \
         echo "::error::Base dependencies installation failed or timed out"; \
         exit 1; \
