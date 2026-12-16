@@ -19,7 +19,8 @@ RUN set -eux; \
         which \
         jq \
         python3-pip \
-        coreutils && \
+        coreutils \
+        xorg-x11-server-Xvfb && \
     timeout --preserve-status 120 dnf clean all || { \
         echo "::error::Base dependencies installation failed or timed out"; \
         exit 1; \
