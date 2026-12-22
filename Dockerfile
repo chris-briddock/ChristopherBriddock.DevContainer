@@ -170,6 +170,17 @@ RUN set -eux; \
     }
 ENV PATH="${NVM_DIR}/current/bin:${PATH}"
 
+# Install agent skills (Ponytail and Taste Skill) globally for all agents
+RUN set -eux; \
+    timeout --preserve-status 120 npx -y skills add \
+        DietrichGebert/ponytail -g --all --no-telemetry && \
+    timeout --preserve-status 120 npx -y skills add \
+        Leonxlnx/taste-skill -g --all --no-telemetry && \
+    npm cache clean --force || { \
+        echo "::error::Agent skills installation failed or timed out"; \
+        exit 1; \
+    }
+
 # Install .NET SDKs: LTS + STS
 RUN timeout --preserve-status 120 curl -sSL \
         https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh && \

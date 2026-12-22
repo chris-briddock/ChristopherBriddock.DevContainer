@@ -9,6 +9,7 @@ A Fedora 45 development container with common language runtimes and cloud tools.
 - PHP 8.6 and Composer
 - Go, Rust, and Node.js LTS via NVM
 - TypeScript, Bun, Claude Code, and OpenCode
+- Pre-installed agent skills for all agents: Ponytail (`DietrichGebert/ponytail`) and Taste Skill (`Leonxlnx/taste-skill`)
 - .NET LTS and STS SDKs, plus PowerShell
 - kubectl, GitHub CLI, AWS CLI, Azure CLI, and Google Cloud CLI
 
